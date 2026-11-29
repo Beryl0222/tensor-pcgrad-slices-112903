@@ -172,15 +172,9 @@
         "r1",
         "r2",
         "t1"
-      ]
-    },
-    {
-      "visible": [
-        "r1",
-        "r2",
-        "t1",
-        "t2"
-      ]
+      ],
+      "id": "partial",
+      "values": "v1"
     },
     {
       "visible": [
@@ -189,12 +183,68 @@
         "t1",
         "t2"
       ],
-      "layout": "revised_partitions"
+      "id": "joined",
+      "values": "v1"
+    },
+    {
+      "visible": [
+        "r1",
+        "r2",
+        "t1",
+        "t2"
+      ],
+      "layout": "revised_partitions",
+      "id": "frozen",
+      "values": "v2"
     }
   ],
   "limits": {
     "epsilon": 1e-10,
     "workspace_cells": 64,
     "model_cells": 10000001
-  }
+  },
+  "expected": {
+    "route": [
+      "r1",
+      "r2"
+    ],
+    "rating": [
+      "t1",
+      "t2"
+    ]
+  },
+  "parameter_versions": {
+    "v1": {
+      "cooperate": "shared-11",
+      "route_only": "route-5",
+      "rating_only": "rating-4",
+      "frozen": "freeze-2"
+    },
+    "v2": {
+      "cooperate": "shared-12",
+      "route_only": "route-6",
+      "rating_only": "rating-4",
+      "frozen": "freeze-3"
+    }
+  },
+  "claims": [
+    {
+      "id": "route-a",
+      "event": "partial",
+      "partition": "route_only",
+      "expected": "route-5"
+    },
+    {
+      "id": "shared-a",
+      "event": "joined",
+      "partition": "cooperate",
+      "expected": "shared-11"
+    },
+    {
+      "id": "shared-b",
+      "event": "frozen",
+      "partition": "cooperate",
+      "expected": "shared-12"
+    }
+  ]
 }
